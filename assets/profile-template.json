@@ -1,0 +1,39 @@
+{
+  "_说明": "问卷答案模板。复制本文件为 profile.json 后按实际情况填写，供 scripts/risk_score.py 与 build_trend.py 读取。",
+  "_必答": ["age", "sex", "height_cm", "weight_kg", "smoking", "hypertension", "diabetes", "has_ascvd", "family_history"],
+  "_填写规则": "布尔值用 true/false；不确定用 null；未测数值用 null。示例中的数值均为占位，请全部替换。",
+
+  "age": 30,
+  "sex": "男",
+  "height_cm": 170.0,
+  "weight_kg": 65.0,
+  "waist_cm": null,
+  "blood_pressure": { "systolic": null, "diastolic": null },
+
+  "smoking": null,
+  "alcohol": "偶尔",
+  "exercise_per_week": null,
+  "sleep_hours": null,
+
+  "hypertension": null,
+  "diabetes": null,
+  "has_ascvd": null,
+  "ckd": false,
+  "obesity": null,
+  "family_history": null,
+
+  "carotid_imt_thick": null,
+  "carotid_imt_mm": null,
+  "carotid_plaque": null,
+
+  "fatty_liver": null,
+  "h_pylori_history": null,
+  "medications": [],
+  "recent_confounders": "",
+
+  "measured": {
+    "_说明": "体检报告之外单独测量的数值，按年份并入趋势。格式为 {\"年份\": {\"指标\": 数值}}。不需要可留空对象 {}",
+    "示例格式": "见下方 comment 字段，实际使用时删除本字段",
+    "2024": { "体重": null, "BMI": null, "收缩压": null, "舒张压": null }
+  }
+}

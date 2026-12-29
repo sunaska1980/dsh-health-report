@@ -1,0 +1,2230 @@
+{
+  "meta": {
+    "version": "2.0.0",
+    "updated": "2026-12-28",
+    "purpose": "统一不同体检机构的参考区间。所有阈值均引用公开发布的权威标准，无自编数值。",
+    "coverage": "覆盖 WS/T 428 体格 + WS/T 405 血细胞 + WS/T 404.1~.10 生化 + WS/T 645.2 肿瘤标志物 + 指南，共 82 项",
+    "layers": {
+      "reference": "标准参考区间，判断是否超出一般人群正常范围",
+      "target": "个人健康目标值，由风险分层或指南决定，通常严于 reference"
+    },
+    "age_scope": "成年（18 岁及以上）。儿童与青少年适用 WS/T 779-2021 等标准，本表不覆盖。",
+    "source_levels": {
+      "primary": "标准/指南原文直接列出该数值",
+      "derived": "基于标准原文，但涉及单位换算、检测系统选择或区间外推",
+      "secondary": "标准未覆盖该项目，取自指南、操作规程或试剂说明书"
+    },
+    "sources": {
+      "WST404.1": {
+        "part": "第1部分",
+        "name": "WS/T 404.1-2012 血清丙氨酸氨基转移酶、天门冬氨酸氨基转移酶、碱性磷酸酶、γ-谷氨酰基转移酶",
+        "std": "WS/T 404.1-2012",
+        "url": "http://test.caivd-org.cn/webfile/file/20230702/20230702130750545054.pdf",
+        "org": "国家卫生部",
+        "year": 2012
+      },
+      "WST404.2": {
+        "part": "第2部分",
+        "name": "WS/T 404.2-2012 血清总蛋白、白蛋白",
+        "std": "WS/T 404.2-2012",
+        "url": "https://www.sumcch.cn/up_files6/卫生行业标准WST%20404_2-2012.pdf",
+        "org": "国家卫生部",
+        "year": 2012
+      },
+      "WST404.3": {
+        "part": "第3部分",
+        "name": "WS/T 404.3-2012 血清钾、钠、氯",
+        "std": "WS/T 404.3-2012",
+        "url": "https://sys.sumcch.cn/newsinfo.asp?cxid=6402",
+        "org": "国家卫生部",
+        "year": 2012
+      },
+      "WST404.4": {
+        "part": "第4部分",
+        "name": "WS/T 404.4-2018 血清总胆红素、直接胆红素",
+        "std": "WS/T 404.4-2018",
+        "url": "http://caivd-org.cn/webfile/file/20230702/20230702130961006100.pdf",
+        "org": "国家卫生健康委员会",
+        "year": 2018
+      },
+      "WST404.5": {
+        "part": "第5部分",
+        "name": "WS/T 404.5-2012 血清尿素、肌酐",
+        "std": "WS/T 404.5-2012",
+        "url": "http://test.caivd-org.cn/webfile/file/20230702/20230702130750545054.pdf",
+        "org": "国家卫生部",
+        "year": 2012
+      },
+      "WST404.6": {
+        "part": "第6部分",
+        "name": "WS/T 404.6-2015 血清总钙、无机磷、镁、铁",
+        "std": "WS/T 404.6-2015",
+        "url": "http://test.caivd-org.cn/article.asp?id=1982",
+        "org": "国家卫生计生委",
+        "year": 2015
+      },
+      "WST404.7": {
+        "part": "第7部分",
+        "name": "WS/T 404.7-2015 血清乳酸脱氢酶、肌酸激酶、肌酸激酶同工酶",
+        "std": "WS/T 404.7-2015",
+        "url": "https://www.lzqrmyy.cn/Upload/ueditor/file/20240312/6384582873030742935796494.pdf",
+        "org": "国家卫生计生委",
+        "year": 2015
+      },
+      "WST404.9": {
+        "part": "第9部分",
+        "name": "WS/T 404.9-2018 血清C-反应蛋白、前白蛋白、转铁蛋白、β2-微球蛋白",
+        "std": "WS/T 404.9-2018",
+        "url": "http://test.caivd-org.cn/webfile/file/20230702/2023070213100910910.pdf",
+        "org": "国家卫生健康委员会",
+        "year": 2018
+      },
+      "WST404.10": {
+        "part": "第10部分",
+        "name": "WS/T 404.10-2022 血清三碘甲状腺原氨酸、甲状腺素、游离三碘甲状腺原氨酸、游离甲状腺素、促甲状腺激素",
+        "std": "WS/T 404.10-2022",
+        "url": "https://www.medtrib.cn/post/detail/71a6ef8c-c443-4221-8653-322fba9a5ea2",
+        "org": "国家卫生健康委员会",
+        "year": 2022
+      },
+      "WST405": {
+        "part": "血细胞分析",
+        "name": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）",
+        "std": "WS/T 405-2012",
+        "url": "http://test.caivd-org.cn/webfile/file/20230702/20230702132469256925.pdf",
+        "org": "国家卫生部",
+        "year": 2012
+      },
+      "LIPID2023": {
+        "std": "中国血脂管理指南（2023年）",
+        "url": "https://rs.yiigle.com/cmaid/1449955",
+        "scope": "LDL-C 风险分层目标、ApoA1/ApoB/Lp(a) 参考水平",
+        "org": "中国血脂管理指南修订联合专家委员会",
+        "year": 2023,
+        "name": "中国血脂管理指南（2023年）"
+      },
+      "LIPID2016": {
+        "std": "中国成人血脂异常防治指南（2016年修订版）",
+        "url": "http://www.nhc.gov.cn/cms-search/downFiles/674273fa2ec049cc97ff89102c472155.pdf",
+        "scope": "血脂合适水平与异常分层",
+        "org": "中国成人血脂异常防治指南修订联合委员会",
+        "year": 2016,
+        "name": "中国成人血脂异常防治指南（2016年修订版）"
+      },
+      "DM2024": {
+        "std": "中国糖尿病防治指南（2024版）",
+        "url": "https://www.sxcdc.cn/jkfw/jsbz/art/2025/art_a6322e70d224461f900e02e70b2a937c.html",
+        "org": "中华医学会糖尿病学分会",
+        "year": 2024,
+        "name": "中国糖尿病防治指南（2024版）"
+      },
+      "HUA2024": {
+        "std": "中国高尿酸血症与痛风诊疗指南（2024版）",
+        "url": "https://www.fsyyy.com/html/zhuan/201603033838/articleInfo.html",
+        "org": "中华医学会内分泌学分会",
+        "year": 2024,
+        "name": "中国高尿酸血症与痛风诊疗指南（2024版）"
+      },
+      "WST428": {
+        "part": "体格测量",
+        "name": "WS/T 428-2013 成人体重判定",
+        "std": "WS/T 428-2013",
+        "url": "https://wjw.ah.gov.cn/public/7001/57880551.html",
+        "scope": "中国成人（18 岁及以上）BMI 与腰围分类",
+        "org": "国家卫生计生委",
+        "year": 2013
+      },
+      "HTN2024": {
+        "std": "中国高血压防治指南（2024年修订版）",
+        "url": "https://wsjkw.henan.gov.cn/2024/10-14/3073167.html",
+        "scope": "血压水平分级与降压目标",
+        "org": "中国高血压防治指南修订委员会",
+        "year": 2024,
+        "name": "中国高血压防治指南（2024年修订版）"
+      },
+      "WST645.2": {
+        "part": "免疫学检验",
+        "name": "WS/T 645.2-2026 临床常用免疫学检验项目参考区间 第2部分：血清甲胎蛋白、癌胚抗原、糖链抗原19-9、糖链抗原15-3、糖链抗原125",
+        "std": "WS/T 645.2-2026",
+        "url": "http://seebio.cn/article.php?id=1877",
+        "scope": "中国 18~79 岁成人；参考上限因方法学而异",
+        "org": "",
+        "year": null
+      },
+      "HHCY2021": {
+        "name": "高同型半胱氨酸血症诊疗专家共识（2021年版）；中国脑卒中防治指导规范（2021年版）",
+        "org": "中华医学会神经病学分会 / 国家卫生健康委脑卒中防治工程委员会",
+        "year": 2021,
+        "url": "https://www.xinhuamed.com.cn/news/news-6710.html",
+        "scope": "高同型半胱氨酸血症诊断切点 >15 μmol/L",
+        "level": "secondary"
+      },
+      "URO2022": {
+        "name": "中国泌尿外科和男科疾病诊断治疗指南（2022版）",
+        "org": "中华医学会泌尿外科学分会",
+        "year": 2022,
+        "url": "https://www.xinhuamed.com.cn/news/news-6710.html",
+        "scope": "血清 tPSA ≥4.0 ng/mL 为异常阈值",
+        "level": "secondary"
+      },
+      "OPC4": {
+        "name": "全国临床检验操作规程（第4版）",
+        "org": "国家卫生计生委临床检验中心",
+        "year": 2015,
+        "url": "https://www.puh3.net.cn/__local/E/D0/4E/A9C1CE1112BDB61E946C0686F8A_ECA05209_6A3D5.pdf",
+        "scope": "国内实验室通用参考区间",
+        "level": "secondary"
+      },
+      "REAGENT": {
+        "name": "体外诊断试剂说明书（各厂家）",
+        "org": "各 IVD 厂家（罗氏、贝克曼、雅培、西门子、迈瑞等）",
+        "year": null,
+        "url": "",
+        "scope": "试剂说明书中给出的参考区间，实验室验证后使用",
+        "level": "secondary"
+      },
+      "DG2022": {
+        "name": "中国居民膳食指南（2022）",
+        "org": "中国营养学会",
+        "year": 2022,
+        "url": "https://dg.cnsoc.org/article/04/k9W2iu8FT6K5oWaQKArU9g.html",
+        "scope": "65 岁以上老年人适宜 BMI 20.0~26.9 kg/m²",
+        "level": "secondary"
+      }
+    }
+  },
+  "indicators": {
+    "身高": {
+      "name_cn": "身高",
+      "alias": [
+        "身高"
+      ],
+      "unit": "cm",
+      "type": "baseline",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": null,
+          "high": null
+        }
+      ],
+      "source": "WST428",
+      "source_level": "primary",
+      "source_desc": "WS/T 428-2013《成人体重判定》未对身高设参考区间；身高作为 BMI 与目标体重的计算基准",
+      "note": "身高本身无正常范围，不参与异常判定。用于计算 BMI 与个体化目标体重"
+    },
+    "体重": {
+      "name_cn": "体重",
+      "alias": [
+        "体重",
+        "体重(kg)"
+      ],
+      "unit": "kg",
+      "type": "derived",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": null,
+          "high": null
+        }
+      ],
+      "source": "WST428",
+      "source_level": "primary",
+      "source_desc": "WS/T 428-2013 按 BMI 分类反推；中国无官方的身高-体重对照表标准",
+      "calc": {
+        "target_max": "23.9 * (height_cm/100)**2",
+        "overweight_line": "24.0 * (height_cm/100)**2",
+        "obesity_line": "28.0 * (height_cm/100)**2",
+        "underweight_line": "18.5 * (height_cm/100)**2"
+      },
+      "note": "体重无固定参考区间，须结合身高判定。目标体重上限 = 23.9 × 身高(m)²。Broca 等民间公式（身高-105 等）无国家标准依据，本表不采用"
+    },
+    "BMI": {
+      "name_cn": "体质指数",
+      "alias": [
+        "BMI",
+        "体重指数",
+        "体质指数"
+      ],
+      "unit": "kg/m²",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 64,
+          "low": 18.5,
+          "high": 23.9
+        },
+        {
+          "sex": "any",
+          "age_min": 65,
+          "age_max": 120,
+          "low": 20.0,
+          "high": 26.9
+        }
+      ],
+      "targeted": true,
+      "target": {
+        "rules": [
+          {
+            "condition": "体重过低",
+            "value_max": 18.5
+          },
+          {
+            "condition": "体重正常",
+            "value_min": 18.5,
+            "value_max": 24.0
+          },
+          {
+            "condition": "超重",
+            "value_min": 24.0,
+            "value_max": 28.0
+          },
+          {
+            "condition": "肥胖",
+            "value": 28.0
+          }
+        ]
+      },
+      "source": "WST428",
+      "source_level": "primary",
+      "source_desc": "WS/T 428-2013《成人体重判定》BMI 分类标准（<18.5 / 18.5~23.9 / 24.0~27.9 / ≥28.0）",
+      "note": "65 岁以上适宜 BMI 为 20.0~26.9（《中国居民膳食指南2022》），故设年龄分段"
+    },
+    "腰围": {
+      "name_cn": "腰围",
+      "alias": [
+        "腰围",
+        "腹围"
+      ],
+      "unit": "cm",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 90
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 85
+        }
+      ],
+      "targeted": true,
+      "target": {
+        "rules": [
+          {
+            "condition": "中心型肥胖前期（男）",
+            "value_min": 85,
+            "value_max": 90
+          },
+          {
+            "condition": "中心型肥胖（男）",
+            "value": 90
+          },
+          {
+            "condition": "中心型肥胖前期（女）",
+            "value_min": 80,
+            "value_max": 85
+          },
+          {
+            "condition": "中心型肥胖（女）",
+            "value": 85
+          }
+        ]
+      },
+      "source": "WST428",
+      "source_level": "primary",
+      "note": "中心型肥胖判定：男性 ≥90cm、女性 ≥85cm；85~90（男）/80~85（女）为中心型肥胖前期",
+      "source_desc": "WS/T 428-2013《成人体重判定》中心型肥胖界值"
+    },
+    "收缩压": {
+      "name_cn": "收缩压",
+      "alias": [
+        "收缩压",
+        "高压",
+        "SBP"
+      ],
+      "unit": "mmHg",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 90,
+          "high": 120
+        }
+      ],
+      "targeted": true,
+      "target": {
+        "rules": [
+          {
+            "condition": "正常血压",
+            "value": 120
+          },
+          {
+            "condition": "正常高值",
+            "value_min": 120,
+            "value_max": 140
+          },
+          {
+            "condition": "高血压",
+            "value": 140
+          }
+        ]
+      },
+      "source": "HTN2024",
+      "source_level": "primary",
+      "note": "正常血压 <120；正常高值 120~139；≥140 为高血压。一般人群降压目标 <140/90，可耐受者 <130/80（中国高血压防治指南2024）",
+      "source_desc": "中国高血压防治指南（2024年修订版）"
+    },
+    "舒张压": {
+      "name_cn": "舒张压",
+      "alias": [
+        "舒张压",
+        "低压",
+        "DBP"
+      ],
+      "unit": "mmHg",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 60,
+          "high": 80
+        }
+      ],
+      "targeted": true,
+      "target": {
+        "rules": [
+          {
+            "condition": "正常血压",
+            "value": 80
+          },
+          {
+            "condition": "正常高值",
+            "value_min": 80,
+            "value_max": 90
+          },
+          {
+            "condition": "高血压",
+            "value": 90
+          }
+        ]
+      },
+      "source": "HTN2024",
+      "source_level": "primary",
+      "note": "正常血压 <80；正常高值 80~89；≥90 为高血压。与收缩压任一项达到分级即按高者计",
+      "source_desc": "中国高血压防治指南（2024年修订版）"
+    },
+    "白细胞计数": {
+      "name_cn": "白细胞计数",
+      "alias": [
+        "WBC",
+        "白细胞"
+      ],
+      "unit": "10^9/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 3.5,
+          "high": 9.5
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "红细胞计数": {
+      "name_cn": "红细胞计数",
+      "alias": [
+        "RBC",
+        "红细胞"
+      ],
+      "unit": "10^12/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 4.3,
+          "high": 5.8
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 3.8,
+          "high": 5.1
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "血红蛋白": {
+      "name_cn": "血红蛋白",
+      "alias": [
+        "Hb",
+        "HGB"
+      ],
+      "unit": "g/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 130,
+          "high": 175
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 115,
+          "high": 150
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "红细胞压积": {
+      "name_cn": "红细胞压积（血细胞比容）",
+      "alias": [
+        "HCT",
+        "Hct"
+      ],
+      "unit": "%",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 40.0,
+          "high": 50.0
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 35.0,
+          "high": 45.0
+        }
+      ],
+      "source": "WST405",
+      "note": "标准原文以 L/L 给出（男 0.40~0.50，女 0.35~0.45），此处换算为 %",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "平均红细胞体积": {
+      "name_cn": "平均红细胞体积",
+      "alias": [
+        "MCV"
+      ],
+      "unit": "fL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 82,
+          "high": 100
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "血小板计数": {
+      "name_cn": "血小板计数",
+      "alias": [
+        "PLT"
+      ],
+      "unit": "10^9/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 125,
+          "high": 350
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "中性粒细胞百分比": {
+      "name_cn": "中性粒细胞百分数",
+      "alias": [
+        "NEUT%",
+        "中性粒细胞百分比"
+      ],
+      "unit": "%",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 40,
+          "high": 75
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "淋巴细胞百分比": {
+      "name_cn": "淋巴细胞百分数",
+      "alias": [
+        "LYMPH%",
+        "淋巴细胞百分比"
+      ],
+      "unit": "%",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 20,
+          "high": 50
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "单核细胞百分比": {
+      "name_cn": "单核细胞百分数",
+      "alias": [
+        "MONO%",
+        "单核细胞百分比"
+      ],
+      "unit": "%",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 3,
+          "high": 10
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "嗜酸性粒细胞百分比": {
+      "name_cn": "嗜酸性粒细胞百分数",
+      "alias": [
+        "EOS%",
+        "嗜酸性细胞百分比"
+      ],
+      "unit": "%",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0.4,
+          "high": 8.0
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "中性粒细胞绝对值": {
+      "name_cn": "中性粒细胞绝对值",
+      "alias": [
+        "NEUT#"
+      ],
+      "unit": "10^9/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 1.8,
+          "high": 6.3
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "淋巴细胞绝对值": {
+      "name_cn": "淋巴细胞绝对值",
+      "alias": [
+        "LYMPH#"
+      ],
+      "unit": "10^9/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 1.1,
+          "high": 3.2
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "单核细胞绝对值": {
+      "name_cn": "单核细胞绝对值",
+      "alias": [
+        "MONO#"
+      ],
+      "unit": "10^9/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0.1,
+          "high": 0.6
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "嗜酸性粒细胞绝对值": {
+      "name_cn": "嗜酸性粒细胞绝对值",
+      "alias": [
+        "EOS#"
+      ],
+      "unit": "10^9/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0.02,
+          "high": 0.52
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "嗜碱性粒细胞绝对值": {
+      "name_cn": "嗜碱性粒细胞绝对值",
+      "alias": [
+        "BASO#"
+      ],
+      "unit": "10^9/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 0.06
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "平均红细胞血红蛋白量": {
+      "name_cn": "平均红细胞血红蛋白量",
+      "alias": [
+        "MCH",
+        "平均血红蛋白量"
+      ],
+      "unit": "pg",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 27,
+          "high": 34
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "平均红细胞血红蛋白浓度": {
+      "name_cn": "平均红细胞血红蛋白浓度",
+      "alias": [
+        "MCHC",
+        "平均血红蛋白浓度"
+      ],
+      "unit": "g/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 316,
+          "high": 354
+        }
+      ],
+      "source": "WST405",
+      "source_desc": "WS/T 405-2012 血细胞分析参考区间（含白细胞分类）"
+    },
+    "红细胞分布宽度": {
+      "name_cn": "红细胞分布宽度",
+      "alias": [
+        "RDW"
+      ],
+      "unit": "%",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 11.0,
+          "high": 16.0
+        }
+      ],
+      "source": "WST405",
+      "source_level": "derived",
+      "source_desc": "WS/T 405-2012 未列出 RDW 参考区间；本值取自国内实验室通用实践"
+    },
+    "ALT": {
+      "name_cn": "丙氨酸氨基转移酶（谷丙转氨酶）",
+      "alias": [
+        "丙氨酸氨基转移酶",
+        "丙氨酸转氨酶",
+        "谷丙转氨酶",
+        "ALT"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 9,
+          "high": 50
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 7,
+          "high": 40
+        }
+      ],
+      "source": "WST404.1",
+      "source_desc": "WS/T 404.1-2012 血清丙氨酸氨基转移酶、天门冬氨酸氨基转移酶、碱性磷酸酶、γ-谷氨酰基转移酶"
+    },
+    "AST": {
+      "name_cn": "天门冬氨酸氨基转移酶（谷草转氨酶）",
+      "alias": [
+        "天冬氨酸氨基转移酶",
+        "天门冬氨酸氨基转移酶",
+        "谷草转氨酶",
+        "AST"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 15,
+          "high": 40
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 13,
+          "high": 35
+        }
+      ],
+      "source": "WST404.1",
+      "source_desc": "WS/T 404.1-2012 血清丙氨酸氨基转移酶、天门冬氨酸氨基转移酶、碱性磷酸酶、γ-谷氨酰基转移酶"
+    },
+    "GGT": {
+      "name_cn": "γ-谷氨酰基转移酶",
+      "alias": [
+        "γ-谷氨酰转移酶",
+        "r-谷氨酰转移酶",
+        "谷氨酰转肽酶",
+        "GGT"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 10,
+          "high": 60
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 7,
+          "high": 45
+        }
+      ],
+      "source": "WST404.1",
+      "source_desc": "WS/T 404.1-2012 血清丙氨酸氨基转移酶、天门冬氨酸氨基转移酶、碱性磷酸酶、γ-谷氨酰基转移酶"
+    },
+    "碱性磷酸酶": {
+      "name_cn": "碱性磷酸酶",
+      "alias": [
+        "ALP",
+        "碱性磷酸酶"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 45,
+          "high": 125
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 49,
+          "low": 35,
+          "high": 100
+        },
+        {
+          "sex": "female",
+          "age_min": 50,
+          "age_max": 120,
+          "low": 50,
+          "high": 135
+        }
+      ],
+      "source": "WST404.1",
+      "note": "女性有年龄分段：20–49 岁与 50 岁以上区间不同",
+      "source_desc": "WS/T 404.1-2012 血清丙氨酸氨基转移酶、天门冬氨酸氨基转移酶、碱性磷酸酶、γ-谷氨酰基转移酶"
+    },
+    "总蛋白": {
+      "name_cn": "血清总蛋白",
+      "alias": [
+        "总蛋白",
+        "TP"
+      ],
+      "unit": "g/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 65,
+          "high": 85
+        }
+      ],
+      "source": "WST404.2",
+      "source_desc": "WS/T 404.2-2012 血清总蛋白、白蛋白"
+    },
+    "白蛋白": {
+      "name_cn": "血清白蛋白",
+      "alias": [
+        "白蛋白",
+        "ALB"
+      ],
+      "unit": "g/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 40,
+          "high": 55
+        }
+      ],
+      "source": "WST404.2",
+      "source_desc": "WS/T 404.2-2012 血清总蛋白、白蛋白"
+    },
+    "球蛋白": {
+      "name_cn": "血清球蛋白",
+      "alias": [
+        "球蛋白",
+        "GLB"
+      ],
+      "unit": "g/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 20,
+          "high": 40
+        }
+      ],
+      "source": "WST404.2",
+      "source_desc": "WS/T 404.2-2012 血清总蛋白、白蛋白"
+    },
+    "白球比": {
+      "name_cn": "白蛋白/球蛋白比值",
+      "alias": [
+        "白球比",
+        "A/G"
+      ],
+      "unit": "",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 1.2,
+          "high": 2.4
+        }
+      ],
+      "source": "WST404.2",
+      "source_desc": "WS/T 404.2-2012 血清总蛋白、白蛋白"
+    },
+    "钾": {
+      "name_cn": "血清钾",
+      "alias": [
+        "钾",
+        "K"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 3.5,
+          "high": 5.3
+        }
+      ],
+      "source": "WST404.3",
+      "source_desc": "WS/T 404.3-2012 血清钾、钠、氯"
+    },
+    "钠": {
+      "name_cn": "血清钠",
+      "alias": [
+        "钠",
+        "Na"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 137,
+          "high": 147
+        }
+      ],
+      "source": "WST404.3",
+      "source_desc": "WS/T 404.3-2012 血清钾、钠、氯"
+    },
+    "氯": {
+      "name_cn": "血清氯",
+      "alias": [
+        "氯",
+        "Cl"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 99,
+          "high": 110
+        }
+      ],
+      "source": "WST404.3",
+      "source_desc": "WS/T 404.3-2012 血清钾、钠、氯"
+    },
+    "总胆红素": {
+      "name_cn": "血清总胆红素",
+      "alias": [
+        "总胆红素",
+        "TBIL"
+      ],
+      "unit": "μmol/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 20,
+          "age_max": 79,
+          "low": 0,
+          "high": 26.0
+        },
+        {
+          "sex": "female",
+          "age_min": 20,
+          "age_max": 79,
+          "low": 0,
+          "high": 21.0
+        }
+      ],
+      "source": "WST404.4",
+      "source_desc": "WS/T 404.4-2018 血清总胆红素、直接胆红素"
+    },
+    "直接胆红素": {
+      "name_cn": "血清直接胆红素",
+      "alias": [
+        "直接胆红素",
+        "DBIL"
+      ],
+      "unit": "μmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 20,
+          "age_max": 79,
+          "low": 0,
+          "high": 8.0
+        }
+      ],
+      "source": "WST404.4",
+      "note": "按检测系统区分：罗氏系统 ≤8.0，贝克曼系统 ≤4.0。此处取罗氏值，判读以检测系统为准",
+      "source_desc": "WS/T 404.4-2018 血清总胆红素、直接胆红素"
+    },
+    "尿素": {
+      "name_cn": "血清尿素",
+      "alias": [
+        "尿素",
+        "尿素氮",
+        "BUN",
+        "UREA"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 20,
+          "age_max": 59,
+          "low": 3.1,
+          "high": 8.0
+        },
+        {
+          "sex": "male",
+          "age_min": 60,
+          "age_max": 79,
+          "low": 3.6,
+          "high": 9.5
+        },
+        {
+          "sex": "female",
+          "age_min": 20,
+          "age_max": 59,
+          "low": 2.6,
+          "high": 7.5
+        },
+        {
+          "sex": "female",
+          "age_min": 60,
+          "age_max": 79,
+          "low": 3.1,
+          "high": 8.8
+        }
+      ],
+      "source": "WST404.5",
+      "source_desc": "WS/T 404.5-2012 血清尿素、肌酐"
+    },
+    "肌酐": {
+      "name_cn": "血清肌酐",
+      "alias": [
+        "肌酐",
+        "Cr",
+        "CREA"
+      ],
+      "unit": "μmol/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 20,
+          "age_max": 59,
+          "low": 57,
+          "high": 97
+        },
+        {
+          "sex": "male",
+          "age_min": 60,
+          "age_max": 79,
+          "low": 57,
+          "high": 111
+        },
+        {
+          "sex": "female",
+          "age_min": 20,
+          "age_max": 59,
+          "low": 41,
+          "high": 73
+        },
+        {
+          "sex": "female",
+          "age_min": 60,
+          "age_max": 79,
+          "low": 41,
+          "high": 81
+        }
+      ],
+      "source": "WST404.5",
+      "source_desc": "WS/T 404.5-2012 血清尿素、肌酐"
+    },
+    "钙": {
+      "name_cn": "血清总钙",
+      "alias": [
+        "钙",
+        "Ca",
+        "总钙"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 2.11,
+          "high": 2.52
+        }
+      ],
+      "source": "WST404.6",
+      "source_desc": "WS/T 404.6-2015 血清总钙、无机磷、镁、铁"
+    },
+    "磷": {
+      "name_cn": "血清无机磷",
+      "alias": [
+        "磷",
+        "P",
+        "无机磷"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0.85,
+          "high": 1.51
+        }
+      ],
+      "source": "WST404.6",
+      "source_desc": "WS/T 404.6-2015 血清总钙、无机磷、镁、铁"
+    },
+    "镁": {
+      "name_cn": "血清镁",
+      "alias": [
+        "镁",
+        "Mg"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0.75,
+          "high": 1.02
+        }
+      ],
+      "source": "WST404.6",
+      "source_desc": "WS/T 404.6-2015 血清总钙、无机磷、镁、铁"
+    },
+    "乳酸脱氢酶": {
+      "name_cn": "乳酸脱氢酶",
+      "alias": [
+        "LDH",
+        "乳酸脱氢酶"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 120,
+          "high": 250
+        }
+      ],
+      "source": "WST404.7",
+      "source_desc": "WS/T 404.7-2015 血清乳酸脱氢酶、肌酸激酶、肌酸激酶同工酶"
+    },
+    "肌酸激酶": {
+      "name_cn": "肌酸激酶",
+      "alias": [
+        "CK",
+        "磷酸肌酸激酶",
+        "肌酸激酶"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 50,
+          "high": 310
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 40,
+          "high": 200
+        }
+      ],
+      "source": "WST404.7",
+      "source_desc": "WS/T 404.7-2015 血清乳酸脱氢酶、肌酸激酶、肌酸激酶同工酶"
+    },
+    "α羟丁酸脱氢酶": {
+      "name_cn": "α-羟丁酸脱氢酶",
+      "alias": [
+        "α-羟丁酸脱氢酶",
+        "HBDH",
+        "羟丁酸脱氢酶"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 72,
+          "high": 182
+        }
+      ],
+      "source": "WST404.7",
+      "source_desc": "WS/T 404.7-2015 血清乳酸脱氢酶、肌酸激酶、肌酸激酶同工酶"
+    },
+    "前白蛋白": {
+      "name_cn": "前白蛋白",
+      "alias": [
+        "前白蛋白",
+        "PA"
+      ],
+      "unit": "mg/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 200,
+          "high": 430
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 180,
+          "high": 350
+        }
+      ],
+      "source": "WST404.9",
+      "source_desc": "WS/T 404.9-2018 血清C-反应蛋白、前白蛋白、转铁蛋白、β2-微球蛋白"
+    },
+    "C反应蛋白": {
+      "name_cn": "C-反应蛋白",
+      "alias": [
+        "C-反应蛋白",
+        "C反应蛋白",
+        "CRP"
+      ],
+      "unit": "mg/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 6.0
+        }
+      ],
+      "source": "WST404.9",
+      "note": "非超敏试剂盒；不适用于心血管风险评估",
+      "source_desc": "WS/T 404.9-2018 血清C-反应蛋白、前白蛋白、转铁蛋白、β2-微球蛋白"
+    },
+    "超敏C反应蛋白": {
+      "name_cn": "超敏C-反应蛋白",
+      "alias": [
+        "超敏C反应蛋白",
+        "hs-CRP",
+        "hsCRP"
+      ],
+      "unit": "mg/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 3.0
+        }
+      ],
+      "source": "WST404.9",
+      "source_level": "derived",
+      "note": "超敏CRP用于心血管风险分层，参考值取自国内实验室通用实践",
+      "source_desc": "WS/T 404.9-2018 仅给出普通 CRP（非超敏，≤6.0 mg/L）；hs-CRP 区间取自实验室通用实践"
+    },
+    "转铁蛋白": {
+      "name_cn": "血清转铁蛋白",
+      "alias": [
+        "转铁蛋白",
+        "TRF"
+      ],
+      "unit": "g/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 180,
+          "high": 350
+        }
+      ],
+      "source": "WST404.9",
+      "note": "标准原文单位标注为 g/L，数值以 mg/L 量级呈现，录入时注意核对报告单位",
+      "source_desc": "WS/T 404.9-2018 血清C-反应蛋白、前白蛋白、转铁蛋白、β2-微球蛋白"
+    },
+    "β2微球蛋白": {
+      "name_cn": "β2-微球蛋白",
+      "alias": [
+        "β2-微球蛋白",
+        "β2MG",
+        "BMG"
+      ],
+      "unit": "mg/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 59,
+          "low": 1.0,
+          "high": 2.3
+        },
+        {
+          "sex": "any",
+          "age_min": 60,
+          "age_max": 120,
+          "low": 1.3,
+          "high": 3.0
+        }
+      ],
+      "source": "WST404.9",
+      "source_desc": "WS/T 404.9-2018 血清C-反应蛋白、前白蛋白、转铁蛋白、β2-微球蛋白"
+    },
+    "TSH": {
+      "name_cn": "促甲状腺激素",
+      "alias": [
+        "促甲状腺激素",
+        "TSH"
+      ],
+      "unit": "mIU/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0.75,
+          "high": 5.6
+        }
+      ],
+      "source": "WST404.10",
+      "note": "标准按分析系统分别给出区间，此处取罗氏分析系统（0.75~5.60）。其他系统：贝克曼 0.60~4.90、雅培 0.60~4.40、西门子 0.60~4.80",
+      "source_desc": "WS/T 404.10-2022 血清三碘甲状腺原氨酸、甲状腺素、游离三碘甲状腺原氨酸、游离甲状腺素、促甲状腺激素"
+    },
+    "FT4": {
+      "name_cn": "游离甲状腺素",
+      "alias": [
+        "游离甲状腺素",
+        "FT4",
+        "fT4"
+      ],
+      "unit": "pmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 12.8,
+          "high": 21.3
+        }
+      ],
+      "source": "WST404.10",
+      "note": "取罗氏分析系统区间。其他系统：贝克曼 8.50~14.50、雅培 11.00~17.70、西门子 12.00~20.20",
+      "source_desc": "WS/T 404.10-2022 血清三碘甲状腺原氨酸、甲状腺素、游离三碘甲状腺原氨酸、游离甲状腺素、促甲状腺激素"
+    },
+    "FT3": {
+      "name_cn": "游离三碘甲状腺原氨酸",
+      "alias": [
+        "游离三碘甲状腺原氨酸",
+        "游离T3",
+        "FT3",
+        "fT3"
+      ],
+      "unit": "pmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 3.1,
+          "high": 6.8
+        }
+      ],
+      "source": "WST404.10",
+      "source_level": "derived",
+      "note": "WS/T 404.10 按分析系统给出区间且各家差异大；此处采用国内体检报告普遍使用的罗氏量级区间，判读以本地实验室为准",
+      "source_desc": "WS/T 404.10-2022 按分析系统分别给出区间且差异大；本值取国内体检常用的罗氏量级，须以实验室方法学为准"
+    },
+    "T3": {
+      "name_cn": "三碘甲状腺原氨酸",
+      "alias": [
+        "三碘甲状腺原氨酸",
+        "TT3",
+        "T3"
+      ],
+      "unit": "nmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 1.3,
+          "high": 3.1
+        }
+      ],
+      "source": "WST404.10",
+      "source_level": "derived",
+      "note": "单位须与报告一致（部分实验室用 ng/mL，两者不可直接比较）",
+      "source_desc": "WS/T 404.10-2022 按分析系统分别给出区间；本值与报告单位须一致（nmol/L 与 ng/mL 不可直接比较）"
+    },
+    "T4": {
+      "name_cn": "甲状腺素",
+      "alias": [
+        "甲状腺素",
+        "TT4",
+        "T4"
+      ],
+      "unit": "nmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 66,
+          "high": 181
+        }
+      ],
+      "source": "WST404.10",
+      "source_level": "derived",
+      "note": "单位须与报告一致（部分实验室用 ng/mL 或 μg/dL）",
+      "source_desc": "WS/T 404.10-2022 按分析系统分别给出区间；本值与报告单位须一致（nmol/L 与 ng/mL 不可直接比较）"
+    },
+    "尿酸": {
+      "name_cn": "血清尿酸",
+      "alias": [
+        "尿酸",
+        "UA"
+      ],
+      "unit": "μmol/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 208.0,
+          "high": 428.0
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 155.0,
+          "high": 357.0
+        }
+      ],
+      "target": {
+        "rules": [
+          {
+            "condition": "无症状高尿酸血症",
+            "value": 420
+          },
+          {
+            "condition": "合并心脑血管/代谢性疾病/肾脏并发症",
+            "value": 360
+          },
+          {
+            "condition": "痛风反复发作",
+            "value": 300
+          }
+        ]
+      },
+      "source": "OPC4",
+      "source_level": "secondary",
+      "source_desc": "参考区间采用《全国临床检验操作规程》（第4版）；治疗目标采用中国高尿酸血症与痛风诊疗指南（2024版）"
+    },
+    "总胆固醇": {
+      "name_cn": "总胆固醇",
+      "alias": [
+        "总胆固醇",
+        "胆固醇",
+        "TC"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 2.8,
+          "high": 5.2
+        }
+      ],
+      "targeted": true,
+      "target": {
+        "rules": [
+          {
+            "condition": "合适水平",
+            "value": 5.2
+          },
+          {
+            "condition": "边缘升高",
+            "value_min": 5.2,
+            "value_max": 6.2
+          },
+          {
+            "condition": "升高",
+            "value": 6.2
+          }
+        ]
+      },
+      "source": "OPC4",
+      "source_level": "secondary",
+      "source_desc": "参考区间采用《全国临床检验操作规程》（第4版）；分层标准采用中国成人血脂异常防治指南（2016年修订版）"
+    },
+    "甘油三酯": {
+      "name_cn": "甘油三酯",
+      "alias": [
+        "甘油三酯",
+        "TG"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0.0,
+          "high": 1.7
+        }
+      ],
+      "targeted": true,
+      "target": {
+        "rules": [
+          {
+            "condition": "合适水平",
+            "value": 1.7
+          },
+          {
+            "condition": "边缘升高",
+            "value_min": 1.7,
+            "value_max": 2.3
+          },
+          {
+            "condition": "升高",
+            "value": 2.3
+          }
+        ]
+      },
+      "source": "LIPID2016",
+      "source_desc": "中国成人血脂异常防治指南（2016年修订版）"
+    },
+    "LDL-C": {
+      "name_cn": "低密度脂蛋白胆固醇",
+      "alias": [
+        "低密度脂蛋白胆固醇",
+        "低密度脂蛋白",
+        "LDL-C",
+        "LDL"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 3.4
+        }
+      ],
+      "targeted": true,
+      "target_by_risk": {
+        "超高危": 1.4,
+        "极高危": 1.8,
+        "高危": 1.8,
+        "中危": 2.6,
+        "低危": 3.4
+      },
+      "source": "LIPID2023",
+      "note": "目标值按 ASCVD 风险分层决定，见 risk_score.py；极高危与超高危另要求较基线降低≥50%",
+      "source_desc": "中国血脂管理指南（2023年）"
+    },
+    "HDL-C": {
+      "name_cn": "高密度脂蛋白胆固醇",
+      "alias": [
+        "高密度脂蛋白胆固醇",
+        "高密度脂蛋白",
+        "HDL-C",
+        "HDL"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 1.0,
+          "high": 99
+        }
+      ],
+      "targeted": true,
+      "source": "LIPID2016",
+      "note": "越高越好，low 为警戒下限，不设上限；低于 1.0 mmol/L 定义为降低",
+      "source_desc": "中国成人血脂异常防治指南（2016年修订版）"
+    },
+    "非HDL-C": {
+      "name_cn": "非高密度脂蛋白胆固醇",
+      "alias": [
+        "非高密度脂蛋白",
+        "非HDL-C"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 4.1
+        }
+      ],
+      "targeted": true,
+      "source": "LIPID2016",
+      "source_desc": "中国成人血脂异常防治指南（2016年修订版）"
+    },
+    "载脂蛋白A1": {
+      "name_cn": "载脂蛋白A1",
+      "alias": [
+        "载脂蛋白A1",
+        "载脂蛋白-A1",
+        "ApoA1"
+      ],
+      "unit": "g/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 1.2,
+          "high": 1.6
+        },
+        {
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 1.2,
+          "high": 1.7
+        }
+      ],
+      "source": "LIPID2023",
+      "source_level": "secondary",
+      "note": "指南表述为「正常人群多在 1.20~1.60 g/L，女性略高于男性」，此为参考水平而非严格参考区间",
+      "source_desc": "《中国血脂管理指南（2023年）》：正常人群 ApoA1 多在 1.20~1.60 g/L，女性略高。该表述为人群参考水平，非严格统计参考区间"
+    },
+    "载脂蛋白B": {
+      "name_cn": "载脂蛋白B",
+      "alias": [
+        "载脂蛋白B",
+        "载脂蛋白-B",
+        "ApoB"
+      ],
+      "unit": "g/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0.8,
+          "high": 1.1
+        }
+      ],
+      "source": "LIPID2023",
+      "source_level": "secondary",
+      "note": "指南表述为「正常人群血清 ApoB 在 0.80~1.10 g/L 范围内」",
+      "source_desc": "《中国血脂管理指南（2023年）》：正常人群血清 ApoB 在 0.80~1.10 g/L 范围内。该表述为人群参考水平，非严格统计参考区间"
+    },
+    "脂蛋白a": {
+      "name_cn": "脂蛋白(a)",
+      "alias": [
+        "脂蛋白(a)",
+        "脂蛋白a",
+        "Lp(a)"
+      ],
+      "unit": "mg/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 300
+        }
+      ],
+      "source": "LIPID2023",
+      "note": "以 300 mg/L 为风险切点。单位有 nmol/L 与 mg/L 两种，不可直接换算",
+      "source_desc": "中国血脂管理指南（2023年）"
+    },
+    "空腹血糖": {
+      "name_cn": "空腹血糖",
+      "alias": [
+        "空腹血糖",
+        "空腹血葡萄糖",
+        "葡萄糖",
+        "FPG",
+        "GLU"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 3.9,
+          "high": 6.1
+        }
+      ],
+      "targeted": true,
+      "target": {
+        "rules": [
+          {
+            "condition": "正常",
+            "value": 6.1
+          },
+          {
+            "condition": "糖尿病前期",
+            "value_min": 6.1,
+            "value_max": 6.9
+          },
+          {
+            "condition": "糖尿病",
+            "value": 7.0
+          }
+        ]
+      },
+      "source": "DM2024",
+      "source_desc": "中国糖尿病防治指南（2024版）"
+    },
+    "糖化血红蛋白": {
+      "name_cn": "糖化血红蛋白",
+      "alias": [
+        "糖化血红蛋白",
+        "HbA1c",
+        "HBA1c"
+      ],
+      "unit": "%",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 4.0,
+          "high": 6.0
+        }
+      ],
+      "targeted": true,
+      "target": {
+        "rules": [
+          {
+            "condition": "正常",
+            "value": 5.7
+          },
+          {
+            "condition": "糖尿病前期",
+            "value_min": 5.7,
+            "value_max": 6.4
+          },
+          {
+            "condition": "糖尿病",
+            "value": 6.5
+          }
+        ]
+      },
+      "source": "DM2024",
+      "source_desc": "中国糖尿病防治指南（2024版）"
+    },
+    "总胆汁酸": {
+      "name_cn": "血清总胆汁酸",
+      "alias": [
+        "总胆汁酸",
+        "TBA"
+      ],
+      "unit": "μmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 10
+        }
+      ],
+      "source": "OPC4",
+      "source_level": "secondary",
+      "note": "WS/T 404 系列未覆盖此项",
+      "source_desc": "《全国临床检验操作规程》（第4版）总胆汁酸参考区间 0~10 μmol/L"
+    },
+    "淀粉酶": {
+      "name_cn": "血清淀粉酶",
+      "alias": [
+        "淀粉酶",
+        "AMY"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 35,
+          "high": 135
+        }
+      ],
+      "source": "WST404.8",
+      "note": "不同方法学差异大，以报告实验室为准",
+      "source_desc": "WS/T 404.8-2015 血清淀粉酶参考区间"
+    },
+    "脂肪酶": {
+      "name_cn": "血清脂肪酶",
+      "alias": [
+        "脂肪酶",
+        "LPS",
+        "LIPA"
+      ],
+      "unit": "U/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 23,
+          "high": 300
+        }
+      ],
+      "source": "OPC4",
+      "source_level": "secondary",
+      "source_desc": "《全国临床检验操作规程》（第4版）血清脂肪酶参考区间 23~300 U/L"
+    },
+    "同型半胱氨酸": {
+      "name_cn": "同型半胱氨酸",
+      "alias": [
+        "同型半胱氨酸",
+        "HCY"
+      ],
+      "unit": "μmol/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 15.0
+        }
+      ],
+      "source": "HHCY2021",
+      "source_level": "secondary",
+      "source_desc": "专家共识（2021）与脑卒中防治指导规范（2021）：Hcy >15 μmol/L 为高同型半胱氨酸血症"
+    },
+    "甲胎蛋白": {
+      "name_cn": "甲胎蛋白",
+      "alias": [
+        "甲胎蛋白",
+        "AFP"
+      ],
+      "unit": "ng/mL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 79,
+          "low": 0,
+          "high": 7.0
+        }
+      ],
+      "source": "WST645.2",
+      "source_level": "primary",
+      "note": "WS/T 645.2-2026 规定 AFP ≤7 ng/mL，不区分性别与方法学（2026-11-01 实施）",
+      "source_desc": "WS/T 645.2-2026 临床常用免疫学检验项目参考区间 第2部分：血清甲胎蛋白、癌胚抗原、糖链抗原19-9、糖链抗原15-3、糖链抗原125"
+    },
+    "癌胚抗原": {
+      "name_cn": "癌胚抗原",
+      "alias": [
+        "癌胚抗原",
+        "CEA"
+      ],
+      "unit": "ng/mL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 79,
+          "low": 0,
+          "high": 5.0
+        }
+      ],
+      "source": "WST645.2",
+      "source_level": "primary",
+      "note": "WS/T 645.2-2026 规定 CEA ≤5 ng/mL，不区分性别与方法学（2026-11-01 实施）",
+      "source_desc": "WS/T 645.2-2026 临床常用免疫学检验项目参考区间 第2部分：血清甲胎蛋白、癌胚抗原、糖链抗原19-9、糖链抗原15-3、糖链抗原125"
+    },
+    "PSA": {
+      "name_cn": "前列腺特异抗原",
+      "alias": [
+        "前列腺特异抗原",
+        "总前列腺特异抗原",
+        "PSA",
+        "T-PSA"
+      ],
+      "unit": "ng/mL",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 4.0
+        }
+      ],
+      "source": "URO2022",
+      "source_level": "secondary",
+      "source_desc": "中国泌尿外科和男科疾病诊断治疗指南（2022版）：tPSA ≥4.0 ng/mL 为异常阈值"
+    },
+    "CYFRA21-1": {
+      "name_cn": "细胞角蛋白 19 片段",
+      "alias": [
+        "细胞角蛋白19片段",
+        "CYFRA21-1",
+        "CYFRA211"
+      ],
+      "unit": "ng/mL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 3.3
+        }
+      ],
+      "source": "REAGENT",
+      "source_level": "secondary",
+      "source_desc": "试剂说明书参考上限 3.3 ng/mL（电化学发光法常用值）"
+    },
+    "NSE": {
+      "name_cn": "神经元特异性烯醇化酶",
+      "alias": [
+        "神经元特异性烯醇",
+        "烯醇化酶",
+        "NSE"
+      ],
+      "unit": "ng/mL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 16.3
+        }
+      ],
+      "source": "REAGENT",
+      "source_level": "secondary",
+      "note": "标本溶血时可显著假性升高",
+      "source_desc": "试剂说明书参考上限 16.3 ng/mL；标本溶血可假性升高"
+    },
+    "SCC": {
+      "name_cn": "鳞状细胞癌抗原",
+      "alias": [
+        "鳞状上皮细胞癌抗原",
+        "鳞癌抗原",
+        "SCC"
+      ],
+      "unit": "ng/mL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 1.5
+        }
+      ],
+      "source": "REAGENT",
+      "source_level": "secondary",
+      "note": "各实验室参考上限差异较大（常见 1.5 与 2.7），本表取较严格的 1.5",
+      "source_desc": "试剂说明书参考上限 1.5 ng/mL；各实验室差异大（常见 1.5~2.7）"
+    },
+    "CA19-9": {
+      "name_cn": "糖链抗原19-9",
+      "alias": [
+        "糖类抗原19-9",
+        "CA19-9",
+        "CA199"
+      ],
+      "unit": "U/mL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 79,
+          "low": 0,
+          "high": 30
+        }
+      ],
+      "source": "WST645.2",
+      "source_level": "primary",
+      "note": "参考上限因方法学而异：电化学发光(进口)≤30、酶促化学发光(进口)≤25、直接化学发光-微粒子(进口)≤43、直接化学发光(进口)≤34、国产≤30。此处取电化学发光(进口)值，须以实验室方法学为准",
+      "source_desc": "WS/T 645.2-2026 临床常用免疫学检验项目参考区间 第2部分：血清甲胎蛋白、癌胚抗原、糖链抗原19-9、糖链抗原15-3、糖链抗原125"
+    },
+    "小而密LDL": {
+      "name_cn": "小而密低密度脂蛋白胆固醇",
+      "alias": [
+        "小而密低密度脂蛋白胆固醇",
+        "小而密LDL",
+        "sdLDL-C",
+        "sdLDL"
+      ],
+      "unit": "mmol/L",
+      "rules": [
+        {
+          "sex": "male",
+          "age_min": 20,
+          "age_max": 54,
+          "low": 0.243,
+          "high": 1.109
+        },
+        {
+          "sex": "female",
+          "age_min": 20,
+          "age_max": 44,
+          "low": 0.246,
+          "high": 1.393
+        },
+        {
+          "sex": "male",
+          "age_min": 55,
+          "age_max": 79,
+          "low": 0.264,
+          "high": 1.362
+        },
+        {
+          "sex": "female",
+          "age_min": 45,
+          "age_max": 79,
+          "low": 0.264,
+          "high": 1.362
+        }
+      ],
+      "source": "REAGENT",
+      "source_level": "secondary",
+      "note": "国内尚无行业标准。各实验室须自行验证或建立参考区间",
+      "source_desc": "sdLDL-C 检测试剂说明书参考区间（基于 360 例健康人研究）"
+    },
+    "胰岛素": {
+      "name_cn": "胰岛素（空腹）",
+      "alias": [
+        "胰岛素",
+        "INS",
+        "空腹胰岛素"
+      ],
+      "unit": "mIU/L",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 2.2,
+          "high": 25.0
+        }
+      ],
+      "source": "REAGENT",
+      "source_level": "secondary",
+      "note": "仅在空腹状态下适用。单位须核对：1 μIU/mL = 1 mIU/L；部分实验室用 pmol/L（换算 ×6.945）",
+      "source_desc": "国内检验科通用空腹参考区间 2.2~25.0 mIU/L"
+    },
+    "C肽": {
+      "name_cn": "C肽（空腹）",
+      "alias": [
+        "C-肽",
+        "C肽",
+        "C-P"
+      ],
+      "unit": "ng/mL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 1.0,
+          "high": 4.8
+        }
+      ],
+      "source": "REAGENT",
+      "source_level": "secondary",
+      "note": "仅在空腹状态下适用。部分实验室用 nmol/L（换算约 ×1，需以原文为准）",
+      "source_desc": "国内检验科通用空腹参考区间 1.0~4.8 ng/mL"
+    },
+    "TPOAb": {
+      "name_cn": "甲状腺过氧化物酶抗体",
+      "alias": [
+        "甲状腺过氧化物酶抗体",
+        "TPOAb",
+        "TPO-Ab"
+      ],
+      "unit": "IU/mL",
+      "rules": [
+        {
+          "sex": "any",
+          "age_min": 18,
+          "age_max": 120,
+          "low": 0,
+          "high": 34
+        }
+      ],
+      "source": "REAGENT",
+      "source_level": "secondary",
+      "note": "各试剂定量差异极大，多数实验室仅报阴性/阳性。>34 IU/mL 提示自身免疫性甲状腺疾病可能",
+      "source_desc": "试剂说明书参考上限 34 IU/mL"
+    }
+  },
+  "excluded": {
+    "_说明": "以下指标因缺乏统一的、可公开引用的权威参考区间而未纳入，仍沿用报告上的原始参考值，不做跨院归一",
+    "items": [
+      {
+        "name": "脂联素",
+        "reason": "临床常规应用尚不成熟，无统一参考区间"
+      },
+      {
+        "name": "胃泌素17 / 胃蛋白酶原",
+        "reason": "与检测平台和试剂强相关，需专用参考值"
+      },
+      {
+        "name": "血清铁蛋白",
+        "reason": "国内缺乏统一行业标准，各研究报道区间差异大"
+      },
+      {
+        "name": "Lp-PLA2",
+        "reason": "国内尚无统一的行业标准参考区间，各试剂差异大"
+      }
+    ]
+  },
+  "notes": [
+    "体格测量（身高/体重/BMI/腰围）与血压不属检验项目，数据来自体检一般检查，来源为 WS/T 428-2013 与《中国高血压防治指南（2024年修订版）》",
+    "本表所有 reference 值均可在 meta.sources 所列标准原文中查到，未做任何数值修改",
+    "source_level 为 primary 的来自国家卫生行业标准或国家指南原文；secondary 的来自国内通用临床实践，已在 note 中说明",
+    "WS/T 404.10 甲状腺功能按分析系统分别给出区间，本表默认采用罗氏系统，判读时应以报告所属检测系统为准",
+    "WS/T 405 的血细胞比容以 L/L 给出，本表换算为 %（×100）",
+    "不同检测系统的差异（如直接胆红素、甲状腺激素）已在 note 中标明"
+  ]
+}

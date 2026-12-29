@@ -1,0 +1,73 @@
+# ============================================================
+# dsh-health-report 的 git 忽略规则
+# 目的：防止运行时生成的个人健康数据被误提交到版本库
+# ============================================================
+
+# ---- 分析中间产物（含个人检验数据）----
+labs.json
+labs_*.json
+trend.json
+risk.json
+plan.json
+profile.json
+*_text.txt
+
+# ---- 技能产出的报告（含个人健康信息）----
+体检分析报告*.md
+健康管理计划表*.docx
+健康管理计划表*.pdf
+健康趋势总览*.xlsx
+健康指标趋势图*.png
+健康指标趋势图*.xlsx
+
+# ---- 被分析的体检报告原件（用户自备，不入库）----
+# 技能包内不含任何合法 PDF，因此全量忽略，避免各种命名的报告被误传
+# （如 2024.pdf / 2024体检报告.pdf / 华山2026.pdf 都含个人隐私）
+*.pdf
+# 若将来需要随仓库分发示例 PDF，用白名单放行：
+# !docs/sample/**/*.pdf
+
+# ---- 其他可能含健康数据的文件格式 ----
+*.docx
+*.doc
+*.xls
+*.jpg
+*.jpeg
+*.png
+# 白名单：说明文档用到的图片可放行
+!docs/**/*.png
+
+# ---- 报告输出目录 ----
+reports/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# ---- 操作系统 ----
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---- 编辑器 ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- 临时文件 ----
+*.tmp
+*.bak
+*.log
+~$*
