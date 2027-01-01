@@ -153,6 +153,8 @@ def main():
     series = {}
     for k in sorted(all_keys):
         by_year, flags, sources, low_conf_years = {}, {}, {}, []
+        is_unknown = False
+        unit = None
         for r in reports:
             item = r.get("labs", {}).get(k)
             if not item:
@@ -163,6 +165,10 @@ def main():
             sources[r["year"]] = item.get("source", "")
             if item.get("confidence") == "low":
                 low_conf_years.append(r["year"])
+            if item.get("unknown"):
+                is_unknown = True
+            if unit is None and item.get("unit"):
+                unit = item["unit"]
 
         present = [y for y in years if by_year.get(y) is not None]
         lo, hi = bounds.get(k, (None, None))
@@ -180,6 +186,7 @@ def main():
             "change_pct": pct,
             "low_confidence_years": low_conf_years,
             "sources": {str(y): s for y, s in sources.items()},
+            "info": {"unknown": is_unknown, "unit": unit},
         }
 
     # 断档：在两个有值年份之间缺失

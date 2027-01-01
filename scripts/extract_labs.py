@@ -316,6 +316,140 @@ def match_line(line):
     return out
 
 
+# 未知指标识别的排除词：这些行即使形如「项目名 数值 单位」也不是检验项
+_UNKNOWN_EXCLUDE = (
+    # 表头与说明
+    "参考", "区间", "单位", "项目名称", "结果", "提示", "小结", "建议",
+    "受检", "医师", "医生", "日期", "编号", "号码", "电话", "热线", "地址",
+    "科室", "总检", "主检", "审核", "检查", "报告", "样品", "标本", "方法",
+    "仪器", "年龄", "性别", "姓名", "序号", "打印", "页", "共", "第",
+    # 标本来源（行尾出现的 "本院/血/尿液" 之类）
+    "本院", "金域", "外送", "血本院", "尿液本院",
+    # 统计量与计算项名称（不是检验指标）
+    "标准差", "变异系数", "百分比", "绝对值", "比值", "指数", "均值",
+    # 尿液常规项（多为定性，不适合做趋势）
+    "尿", "镜检", "管型", "结晶", "酵母菌", "酸碱度", "比重", "浊度",
+    "酮体", "亚硝酸盐", "潜血", "尿糖", "尿蛋白",
+    # 其他非检验项
+    "视力", "听力", "身高体重", "BMI", "体重指数",
+)
+
+# 数值型未知项的合理范围（过滤掉编号、日期等）
+_UNKNOWN_MIN_LEN = 2
+_UNKNOWN_MAX_LEN = 12
+
+
+_KNOWN_CACHE = None
+
+
+def _load_known_from_ranges():
+    """从 assets/reference-ranges.json 读取所有已收录指标名与别名。"""
+    global _KNOWN_CACHE
+    if _KNOWN_CACHE is not None:
+        return _KNOWN_CACHE
+    names = set()
+    path = Path(__file__).resolve().parent.parent / "assets" / "reference-ranges.json"
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+            for k, v in data.get("indicators", {}).items():
+                names.add(k)
+                if v.get("name_cn"):
+                    names.add(v["name_cn"])
+                for a in v.get("alias", []):
+                    names.add(a)
+            exc = data.get("excluded", {})
+            for e in exc.get("items", []):
+                if e.get("name"):
+                    names.add(e["name"])
+            # 非检验项（尿常规、一般检查等）也算「不需要捕获」
+            for n in exc.get("non_test_items", {}).get("items", []):
+                names.add(n)
+        except (json.JSONDecodeError, KeyError):
+            pass
+    _KNOWN_CACHE = names
+    return names
+
+
+def find_unknown_indicators(pages, known_names):
+    """找出报告里出现但词表未收录的指标。
+
+    判定：一行文本形如「项目名 + 数值 + 单位」或「项目名 数值」，
+    且项目名不在已知词表、不含排除词。
+    返回 [{name, value, unit, ref, source}]。
+    """
+    found = {}
+    for page in pages:
+        lines = [l.strip() for l in page.splitlines() if l.strip()]
+        for i, line in enumerate(lines):
+            if not is_result_line(line):
+                continue
+            if any(w in line for w in _UNKNOWN_EXCLUDE):
+                continue
+
+            # 尝试拆出「名称 + 数值」
+            # 模式 A：名称在前 "游离睾酮 15.2 ng/dL"
+            m = re.match(
+                r"^([\u4e00-\u9fffA-Za-z][\u4e00-\u9fffA-Za-z0-9\-\(\)（）]{1,11})"
+                r"\s+(\d+(?:\.\d+)?)\s*"
+                r"([a-zA-Zμµ/%\^0-9\.\-]*)",
+                line,
+            )
+            name = value = unit = None
+            if m:
+                name = m.group(1).strip()
+                value = float(m.group(2))
+                unit = m.group(3).strip() or None
+            else:
+                # 模式 B：名称在行尾 "15.2 ng/dL游离睾酮"
+                m2 = re.match(r"^(\d+(?:\.\d+)?)\s*(.*?)([\u4e00-\u9fff]{2,12})$", line)
+                if m2:
+                    value = float(m2.group(1))
+                    name = m2.group(3).strip()
+                    unit = None
+
+            if not name or value is None:
+                continue
+            if not (_UNKNOWN_MIN_LEN <= len(name) <= _UNKNOWN_MAX_LEN):
+                continue
+            # 已知指标名（含别名）的子串命中 → 跳过
+            if any(k in name or name in k for k in known_names):
+                continue
+            # 名字里必须含中文（纯英文缩写不易判定，跳过避免误报）
+            if not re.search(r"[\u4e00-\u9fff]", name):
+                continue
+            # 排除伪指标名（结论词、状态词）
+            if any(w in name for w in ("增高", "降低", "偏高", "偏低", "异常",
+                                       "正常", "阴性", "阳性", "未见", "提示")):
+                continue
+            # 指标名必须以医学名词性结尾（数、值、量、率、比、白、酸、素、
+            # 酶、原、体、质、醇、糖、清、数、细胞、蛋白、抗体、抗原、测定、
+            # 检查、分析、电泳、比值等）
+            if not re.search(
+                r"(数|值|量|率|比|白|酸|素|酶|原|体|质|醇|糖|清|细胞|蛋白|"
+                r"抗体|抗原|测定|检查|分析|电泳|计数|浓度|活性|压积|体积|"
+                r"比率|宽度|容积|含量|度|氮|钙|铁|镁|磷|钾|钠|氯)$",
+                name,
+            ):
+                continue
+            # 不以「血」「尿」单字开头（那是标本来源，不是指标名）
+            if name.startswith(("血", "尿")) and len(name) <= 3:
+                continue
+            # 数值合理性：排除年份、编号
+            if value > 100000:
+                continue
+
+            if name not in found:
+                rr = find_first_range(line)
+                found[name] = {
+                    "value": value,
+                    "unit": unit,
+                    "ref": [float(rr.group(1)), float(rr.group(2))] if rr else None,
+                    "source": line[:120],
+                }
+    return found
+
+
 def extract_from_pages(pages, year):
     # ---- 整份质检：文字层乱码率过高时降级为「需读图核对」----
     full = "\n".join(pages)
@@ -446,10 +580,34 @@ def extract_from_pages(pages, year):
             item["confidence"] = "low"
             item["issues"] = list(item.get("issues", [])) + quality_warnings
 
+    # ---- 捕获标准库外的未知指标 ----
+    # 判定依据是 assets/reference-ranges.json（81 项标准库），
+    # 而不是提取词表 ALIASES —— 后者只覆盖常见项，容易把已收录指标误判为未知。
+    known = set()
+    for names in ALIASES.values():
+        known.update(names)
+    known.update(ALIASES.keys())
+    known.update(_load_known_from_ranges())
+    unknown_raw = find_unknown_indicators(pages, known)
+    unknown = {}
+    for name, info in unknown_raw.items():
+        unknown[name] = {
+            "value": info["value"],
+            "unit": info["unit"],
+            "ref": info["ref"],
+            "flag": False,
+            "source": info["source"],
+            "from_summary": False,
+            "confidence": "low",
+            "issues": ["未收录于技能标准库，无权威参考区间"],
+            "unknown": True,
+        }
+
     return {
         "year": year,
         "quality_warnings": quality_warnings,
-        "labs": clean,
+        "labs": {**clean, **unknown},
+        "unknown_indicators": sorted(unknown.keys()),
         "missing": sorted(set(ALIASES) - set(clean)),
         "low_confidence": sorted(k for k, v in clean.items() if v["confidence"] == "low"),
     }
