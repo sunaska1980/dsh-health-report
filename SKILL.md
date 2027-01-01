@@ -75,7 +75,7 @@ python3 scripts/build_trend.py labs.json --questionnaire profile.json -o trend.j
 
 输出包含：每项指标的逐年序列、异常年份、变化百分比、断档年份、从未检测的核心指标。
 
-**参考区间统一**：脚本自动读取 `assets/reference-ranges.json`，按问卷中的性别与年龄取标准区间，覆盖报告上各院不一致的参考值。所有阈值引用 WS/T 404/405 与国家级指南，出处见 [references/reference-ranges.md](references/reference-ranges.md)。
+**参考区间统一**：脚本自动读取 `assets/reference-ranges.json`（当前收录 93 项指标），按问卷中的性别与年龄取标准区间，覆盖报告上各院不一致的参考值。所有阈值引用 WS/T 404/405 与国家级指南，出处见 [references/reference-ranges.md](references/reference-ranges.md)。
 
 **体格指标计算**：身高体重不设固定区间，按 BMI 反推个体化目标：
 
@@ -182,14 +182,7 @@ python3 scripts/build_plan.py plan.json -o 健康管理计划表.docx
 排版约束：单页容纳、按医学科室分组、每个复查项标注科室。
 默认只出 `.docx`；用户需要打印版时再加 `--pdf`。
 
-### 输出文件命名
-
-```
-健康趋势总览_<姓名>_<起始年>-<截止年>.xlsx
-健康趋势大图_<姓名>_<起始年>-<截止年>.png
-体检分析报告_<姓名>_<年份>.docx
-健康管理计划表_<姓名>_<年份>.docx
-```
+统一命名规范见下方「使用说明 → 输出文件命名」。
 
 ### 步骤 8：报告未收录指标
 
@@ -269,8 +262,9 @@ python3 scripts/build_plan.py plan.json -o 健康管理计划表.docx
 
 ```
 健康趋势总览_<姓名>_<起始年>-<截止年>.xlsx    # 仅 ≥2 份报告
-体检分析报告_<姓名>_<年份>.md
-健康管理计划表_<姓名>_<年份>.pdf
+健康趋势大图_<姓名>_<起始年>-<截止年>.png     # 仅 ≥2 份报告
+体检分析报告_<姓名>_<年份>.docx
+健康管理计划表_<姓名>_<年份>.docx
 ```
 
 ## 错误处理
@@ -309,7 +303,7 @@ python3 scripts/build_plan.py plan.json -o 健康管理计划表.docx
 - 指标阈值与指南分层 → [references/clinical-thresholds.md](references/clinical-thresholds.md)
 - 指标白话解释（逐项解读必备）→ [references/indicator-glossary.md](references/indicator-glossary.md)
 - 多机构版式对照 → [references/layout-patterns.md](references/layout-patterns.md)
-- 三个产出的结构规范 → [references/report-outline.md](references/report-outline.md)
+- 四个产出的结构规范 → [references/report-outline.md](references/report-outline.md)
 - 问卷模板 → [assets/questionnaire.md](assets/questionnaire.md)
 - 问卷数据格式 → [assets/profile-template.json](assets/profile-template.json)
 - 计划表数据格式 → [assets/plan-template.json](assets/plan-template.json)
